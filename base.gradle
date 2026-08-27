@@ -18,4 +18,14 @@ android {
 
 }
 
-apply from: 'https://github.com/mcxiaoke/gradle-mvn-push/raw/master/gradle-mvn-push.gradle'
+// The upstream Maven publishing helper is applied from a remote URL. That
+// repository has since been removed, so guard the apply to keep local builds
+// and tests working even when the script cannot be fetched. Publishing tasks
+// are only available when the script resolves (and requires Sonatype/signing
+// credentials to actually upload).
+def mvnPushScriptUrl = 'https://github.com/mcxiaoke/gradle-mvn-push/raw/master/gradle-mvn-push.gradle'
+try {
+    apply from: mvnPushScriptUrl
+} catch (Exception e) {
+    logger.warn("Skipping Maven publish configuration from ${mvnPushScriptUrl}: ${e.message}")
+}

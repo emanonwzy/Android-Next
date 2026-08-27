@@ -1,0 +1,4 @@
+{
+  "name": "Android-Next",
+  "install": "bash .cursor/setup.sh"
+}
